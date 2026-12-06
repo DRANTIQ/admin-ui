@@ -8,9 +8,10 @@ export function loadTenantId(): string {
 }
 
 export function loadRole(): DevRole {
-  const raw = localStorage.getItem(ROLE_KEY) ?? import.meta.env.VITE_DEV_ROLE ?? "super_admin";
+  // Least-privilege default: an unconfigured/unrecognized role must never be super_admin.
+  const raw = localStorage.getItem(ROLE_KEY) ?? import.meta.env.VITE_DEV_ROLE ?? "viewer";
   if (raw === "super_admin" || raw === "tenant_admin" || raw === "viewer") return raw;
-  return "super_admin";
+  return "viewer";
 }
 
 export function saveDevAuth(tenantId: string, role: DevRole): void {
